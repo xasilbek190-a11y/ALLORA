@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d1c">
+  <title>ALLORA — Barcha imkoniyatlar bir ilovada!</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root{--bg:#090d1c;--panel:rgba(22,29,54,.78);--panel2:#151d38;--text:#f4f7ff;--muted:#9aa8c7;--blue:#36c5ff;--purple:#9167ff;--line:rgba(255,255,255,.09)}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#20204c 0,transparent 38%),radial-gradient(ellipse at 100% 20%,#102e4a 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    .wrap{max-width:760px;margin:auto;padding:20px 16px 100px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;font-weight:900;font-size:21px;box-shadow:0 8px 28px #397bff55}
+    h1{font-size:21px;margin:0;letter-spacing:1px}.tag{font-size:11px;color:var(--muted);margin-top:3px}.pill{border:1px solid var(--line);padding:8px 11px;border-radius:99px;color:var(--muted);font-size:12px}
+    .hero{padding:23px;border:1px solid #ffffff18;border-radius:25px;background:linear-gradient(120deg,#182b51dd,#25204ddd);box-shadow:0 16px 45px #0005;margin-bottom:20px;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:#4bc9ff20;right:-55px;top:-65px;filter:blur(2px)}
+    .hero small{color:#9edfff;font-weight:700}.hero h2{font-size:25px;line-height:1.2;margin:9px 0}.hero p{color:#bdc9e4;font-size:13px;margin:0;max-width:390px}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.section-title h3{font-size:16px;margin:0}.section-title span{font-size:11px;color:var(--muted)}
+    .search{width:100%;background:#111a31;border:1px solid var(--line);border-radius:15px;padding:14px 15px;color:var(--text);font-size:14px;outline:none}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;text-align:left;color:var(--text);min-height:112px;cursor:pointer;transition:.18s}
+    .tile:active{transform:scale(.98)}.ico{font-size:23px;margin-bottom:10px}.tile b{display:block;font-size:14px}.tile small{color:var(--muted);font-size:11px;display:block;margin-top:4px}
+    .page{display:none}.page.active{display:block}.back{border:0;background:#1a2543;color:#dce8ff;padding:10px 13px;border-radius:12px;margin:0 0 15px;cursor:pointer}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.panel h3{margin:0 0 12px;font-size:16px}
+    input,textarea,select{width:100%;background:#0e1730;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;font:inherit;margin:5px 0;outline:none}
+    textarea{min-height:120px;resize:vertical}.action{background:linear-gradient(100deg,#258eea,#8058ef);border:0;border-radius:12px;color:white;padding:12px 15px;font-weight:700;margin-top:8px;cursor:pointer}
+    .muted{color:var(--muted);font-size:12px;line-height:1.5}.listitem{padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;display:flex;justify-content:space-between;gap:8px}.listitem:last-child{border:0}
+    .nav{position:fixed;bottom:0;left:0;right:0;background:#0b1124ee;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
+    .navin{width:min(760px,100%);display:flex;justify-content:space-around}.nav button{background:none;border:0;color:var(--muted);font-size:10px;display:grid;gap:4px;justify-items:center}.nav button strong{font-size:19px}.nav button.selected{color:#70d6ff}
+    .notice{font-size:11px;color:#a9b8d6;line-height:1.5;margin-top:18px;text-align:center}
+    @media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding-top:28px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">A</div><div><h1>ALLORA</h1><div class="tag">Barcha imkoniyatlar bir ilovada!</div></div></div>
+    <div class="pill" id="tg-status">Telegram Mini App</div>
+  </header>
+
+  <main id="home" class="page active">
+    <section class="hero"><small>✦ XUSH KELIBSIZ</small><h2>Imkoniyatlar olamiga<br>marhamat!</h2><p>O‘qish, kundalik ishlar va foydali vositalar — barchasi bir joyda.</p></section>
+    <input class="search" id="search" placeholder="🔎 Funksiya qidirish..." oninput="filterTiles()">
+    <div class="section-title"><h3>Asosiy bo‘limlar</h3><span>ALLORA</span></div>
+    <div class="grid" id="tiles">
+      <button class="tile" data-key="kitob pdf kitoblar" onclick="showPage('books')"><div class="ico">📚</div><b>Kitoblar</b><small>PDF va o‘quv materiallari</small></button>
+      <button class="tile" data-key="maktab fanlar ta'lim dars" onclick="showPage('study')"><div class="ico">🎓</div><b>Ta’lim</b><small>Maktab fanlari</small></button>
+      <button class="tile" data-key="media rasm video fayl" onclick="showPage('media')"><div class="ico">🎬</div><b>Media</b><small>Rasm, video va fayllar</small></button>
+      <button class="tile" data-key="hisob kalkulyator calculator" onclick="showPage('calculator')"><div class="ico">🧮</div><b>Kalkulyator</b><small>Oddiy hisob-kitob</small></button>
+      <button class="tile" data-key="eslatma qayd notes" onclick="showPage('notes')"><div class="ico">📝</div><b>Eslatmalar</b><small>Qaydlarni saqlash</small></button>
+      <button class="tile" data-key="vazifa reja topshiriq task" onclick="showPage('tasks')"><div class="ico">✅</div><b>Vazifalar</b><small>Kundalik rejalaringiz</small></button>
+      <button class="tile" data-key="internet sayt google youtube" onclick="showPage('web')"><div class="ico">🌐</div><b>Internet</b><small>Foydali saytlar</small></button>
+      <button class="tile" data-key="sozlama profil settings" onclick="showPage('settings')"><div class="ico">⚙️</div><b>Sozlamalar</b><small>Ilova haqida</small></button>
+    </div>
+    <p class="notice">ALLORA — dastlabki Mini App prototipi. Ayrim bo‘limlar keyingi bosqichlarda API va server bilan ulanadi.</p>
+  </main>
+
+  <section id="books" class="page"><button class="back" onclick="goHome()">← Orqaga</button><h2>📚 Kitoblar</h2><div class="panel"><h3>PDF kutubxona</h3><input type="file" id="pdfFile" accept="application/pdf"><p class="muted">Hozircha PDF faylni qurilmangizdan tanlab ochishingiz mumkin. Umumiy onlayn kutubxona hali ulanmagan.</p><button class="action" onclick="openPdf()">PDF ochish</button></div></section>
+  <section id="study" class="page"><button class="back" onclick="goHome()">← Orqaga</button><h2>🎓 Maktab fanlari</h2><div class="grid">
+    <button class="tile" onclick="subject('Matematika')"><div class="ico">➗</div><b>Matematika</b></button><button class="tile" onclick="subject('Informatika')"><div class="ico">💻</div><b>Informatika</b></button>
+    <button class="tile" onclick="subject('Ingliz tili')"><div class="ico">🇬🇧</div><b>Ingliz tili</b></button><button class="tile" onclick="subject('Fizika')"><div class="ico">⚛️</div><b>Fizika</b></button>
+    <button class="tile" onclick="subject('Kimyo')"><div class="ico">🧪</div><b>Kimyo</b></button><button class="tile" onclick="subject('Tarix')"><div class="ico">🏛️</div><b>Tarix</b></button></div><p class="muted" id="subjectInfo">Fanni tanlang. Darsliklar va mashqlar keyingi versiyada qo‘shiladi.</p></section>
+  <section id="media" class="page"><button class="back" onclick="goHome()">← Orqaga</button><h2>🎬 Media</h2><div class="panel"><h3>Qurilmadan fayl tanlash</h3><input type="file" id="mediaFile" accept="image/*,video/*"><p class="muted">Bu tanlov faylni hozircha faqat qurilmadan ochish uchun. Bulutga yuklash xizmati ulanmagan.</p><button class="action" onclick="openMedia()">Ochish</button></div></section>
+  <section id="calculator" class="page"><button class="back" onclick="goHome()">← Orqaga</button><h2>🧮 Kalkulyator</h2><div class="panel"><input id="calcInput" placeholder="Masalan: (25+15)*2"><button class="action" onclick="calculate()">Hisoblash</button><p id="calcResult" class="muted">Natija shu yerda ko‘rinadi.</p></div></section>
+  <section id="notes" class="page"><button class="back" onclick="goHome()">← Orqaga</button><h2>📝 Eslatmalar</h2><div class="panel"><textarea id="noteText" placeholder="Eslatmangizni yozing..."></textarea><button class="action" onclick="saveNote()">Saqlash</button><div id="notesList"></div><p class="muted">Eslatmalar ushbu qurilma brauzerida saqlanadi.</p></div></section>
+  <section id="tasks" class="page"><button class="back" onclick="goHome()">← Orqaga</button><h2>✅ Vazifalar</h2><div class="panel"><input id="taskInput" placeholder="Yangi vazifa..."><button class="action" onclick="addTask()">Vazifa qo‘shish</button><div id="tasksList"></div><p class="muted">Vazifalar ushbu qurilmada saqlanadi.</p></div></section>
+  <section id="web" class="page"><button class="back" onclick="goHome()">← Orqaga</button><h2>🌐 Foydali saytlar</h2><div class="grid">
+    <button class="tile" onclick="external('https://www.google.com')"><div class="ico">🔎</div><b>Google</b></button><button class="tile" onclick="external('https://www.youtube.com')"><div class="ico">▶️</div><b>YouTube</b></button>
+    <button class="tile" onclick="external('https://www.wikipedia.org')"><div class="ico">📖</div><b>Wikipedia</b></button><button class="tile" onclick="external('https://www.pinterest.com')"><div class="ico">📌</div><b>Pinterest</b></button></div></section>
+  <section id="settings" class="page"><button class="back" onclick="goHome()">← Orqaga</button><h2>⚙️ Sozlamalar</h2><div class="panel"><h3>ALLORA haqida</h3><p class="muted">Versiya: 0.1 — Telegram Mini App prototipi<br>Shior: Barcha imkoniyatlar bir ilovada!<br>Til: O‘zbekcha</p></div></section>
+</div>
+<nav class="nav"><div class="navin"><button class="selected" onclick="goHome()"><strong>⌂</strong>Bosh sahifa</button><button onclick="showPage('books')"><strong>▤</strong>Kitoblar</button><button onclick="showPage('tasks')"><strong>✓</strong>Vazifalar</button><button onclick="showPage('settings')"><strong>⚙</strong>Sozlama</button></div></nav>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();document.getElementById('tg-status').textContent='Telegram ulandi';}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id)?.classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('selected'));window.scrollTo(0,0)}
+function goHome(){showPage('home');document.querySelector('.nav button').classList.add('selected')}
+function filterTiles(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#tiles .tile').forEach(t=>t.style.display=t.dataset.key.includes(q)||t.innerText.toLowerCase().includes(q)?'':'none')}
+function openPdf(){const f=document.getElementById('pdfFile').files[0];if(f)window.open(URL.createObjectURL(f),'_blank');else alert('Avval PDF fayl tanlang.')}
+function openMedia(){const f=document.getElementById('mediaFile').files[0];if(f)window.open(URL.createObjectURL(f),'_blank');else alert('Avval fayl tanlang.')}
+function subject(s){document.getElementById('subjectInfo').textContent=s+' bo‘limi tanlandi. Dars materiallari keyingi yangilanishda qo‘shiladi.'}
+function calculate(){const v=document.getElementById('calcInput').value.trim();if(!/^[0-9+\-*/().\s%]+$/.test(v)){document.getElementById('calcResult').textContent='Ifodani tekshiring.';return}try{const r=Function('"use strict";return ('+v+')')();document.getElementById('calcResult').textContent='Natija: '+(Number.isFinite(r)?r:'Hisoblab bo‘lmadi')}catch{document.getElementById('calcResult').textContent='Hisoblashda xatolik.'}}
+function saveNote(){const v=document.getElementById('noteText').value.trim();if(!v)return;const a=JSON.parse(localStorage.getItem('allora_notes')||'[]');a.unshift(v);localStorage.setItem('allora_notes',JSON.stringify(a));document.getElementById('noteText').value='';renderNotes()}
+function renderNotes(){const a=JSON.parse(localStorage.getItem('allora_notes')||'[]');document.getElementById('notesList').innerHTML=a.map((x,i)=>`<div class="listitem"><span>${escapeHtml(x)}</span><button onclick="deleteNote(${i})">✕</button></div>`).join('')}
+function deleteNote(i){const a=JSON.parse(localStorage.getItem('allora_notes')||'[]');a.splice(i,1);localStorage.setItem('allora_notes',JSON.stringify(a));renderNotes()}
+function addTask(){const v=document.getElementById('taskInput').value.trim();if(!v)return;const a=JSON.parse(localStorage.getItem('allora_tasks')||'[]');a.push({text:v,done:false});localStorage.setItem('allora_tasks',JSON.stringify(a));document.getElementById('taskInput').value='';renderTasks()}
+function renderTasks(){const a=JSON.parse(localStorage.getItem('allora_tasks')||'[]');document.getElementById('tasksList').innerHTML=a.map((x,i)=>`<div class="listitem"><label><input style="width:auto" type="checkbox" ${x.done?'checked':''} onchange="toggleTask(${i})"> ${escapeHtml(x.text)}</label><button onclick="deleteTask(${i})">✕</button></div>`).join('')}
+function toggleTask(i){const a=JSON.parse(localStorage.getItem('allora_tasks')||'[]');a[i].done=!a[i].done;localStorage.setItem('allora_tasks',JSON.stringify(a));renderTasks()}
+function deleteTask(i){const a=JSON.parse(localStorage.getItem('allora_tasks')||'[]');a.splice(i,1);localStorage.setItem('allora_tasks',JSON.stringify(a));renderTasks()}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function external(url){if(tg)tg.openLink(url);else window.open(url,'_blank')}
+renderNotes();renderTasks();
+</script>
+</body>
+</html>
